@@ -1,0 +1,50 @@
+apt update
+apt install unzip mysql-server nginx php-{gd,mbstring,fpm,mysqli}
+MySQL
+alter user 'root'@'localhost' identified with mysql_native_password by 'ujipraktek19';
+create database wordpress;
+exit;
+cd /var/www
+wget https://wordpress.org/latest.zip
+unzip latest.zip
+chown www-data:www-data wordpress
+nano /etc/nginx/sites-available/default
+/var/www/html > /var/www/wordpress, +index.php, ####, -7,4
+service nginx restart
+
+apt install bind9 -y
+cd /etc/bind
+
+sudo nano /etc/bind/named.conf.local
+zone "ujicobarakhman.net" {
+    type master;
+    file "/etc/bind/db.ujicobarakhman";
+};
+
+sudo cp /etc/bind/db.local /etc/bind/db.ujicobarakhman
+
+sudo nano /etc/bind/db.ujicobarakhman
+$TTL    604800
+@       IN      SOA     ns.ujicobarakhman.net. root.ujicobarakhman.net. (
+                        2
+                        604800
+                        86400
+                        2419200
+                        604800 )
+
+@       IN      NS      ns.ujiaditya.net.
+ns      IN      A       10.10.10.219
+@       IN      A       10.10.10.219
+www     IN      A       10.10.10.219
+
+named-checkconf
+sudo systemctl restart bind9
+systemctl status bind9
+nslookup ujiaditya.net
+
+
+
+settingan windows
+buka notepad c:windows/system32/drivers/etc/hosts
+tambahkan
+10.10.10.219   ukk-rakhman.net www.ukk-rakhman.net
