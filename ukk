@@ -9,7 +9,7 @@ wget https://wordpress.org/latest.zip
 unzip latest.zip
 chown www-data:www-data wordpress
 nano /etc/nginx/sites-available/default
-/var/www/html > /var/www/wordpress, +index.php, ####, -7,4
+/var/www/html > /var/www/wordpress, +index.php, ####, php8.3
 service nginx restart
 
 apt install bind9 -y
@@ -32,7 +32,7 @@ $TTL    604800
                         2419200
                         604800 )
 
-@       IN      NS      ns.ujiaditya.net.
+@       IN      NS      ns.ujicobarakhman.net.
 ns      IN      A       10.10.10.219
 @       IN      A       10.10.10.219
 www     IN      A       10.10.10.219
@@ -40,11 +40,9 @@ www     IN      A       10.10.10.219
 named-checkconf
 sudo systemctl restart bind9
 systemctl status bind9
-nslookup ujiaditya.net
-
-
+nslookup ujicobarakhman.net
 
 settingan windows
 buka notepad c:windows/system32/drivers/etc/hosts
 tambahkan
-10.10.10.219   ukk-rakhman.net www.ukk-rakhman.net
+10.10.10.219   ujicobarakhman.net www.ujicobarakhman.net
